@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ilyes Barbou — Video Editor & Creative Director</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f0e8;--bg2:#ebe5d9;--ink:#15130f;--mute:#6b655a;--line:#d6cfc0;--acc:#d9411e;--card:#fffdf8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e0d0b;--bg2:#161410;--ink:#f1ece1;--mute:#9a9385;--line:#2c2820;--acc:#ff5a33;--card:#1a1713}}
+:root[data-theme="dark"]{--bg:#0e0d0b;--bg2:#161410;--ink:#f1ece1;--mute:#9a9385;--line:#2c2820;--acc:#ff5a33;--card:#1a1713}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 'Space Grotesk',system-ui,sans-serif}
+a{color:inherit}
+h1,h2,h3{font-family:'Instrument Serif',Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 5vw;background:var(--bg);border-bottom:1px solid var(--line)}
+nav b{font-family:'Instrument Serif',serif;font-size:22px;font-weight:400;white-space:nowrap}
+nav div{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none}
+nav a{font-size:13px;text-decoration:none;color:var(--mute);white-space:nowrap}
+nav a:hover{color:var(--acc)}
+section{padding:90px 5vw;max-width:1200px;margin:auto}
+.eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--acc);margin-bottom:14px}
+h2{font-size:clamp(38px,6vw,68px);margin-bottom:36px}
+.hero{min-height:82vh;display:flex;flex-direction:column;justify-content:center}
+.hero h1{font-size:clamp(54px,11vw,150px);letter-spacing:-.02em}
+.hero h1 em{color:var(--acc)}
+.hero p{max-width:560px;color:var(--mute);font-size:18px;margin:28px 0}
+.btns{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-block;padding:13px 24px;border:1px solid var(--ink);border-radius:99px;text-decoration:none;font-size:14px;font-weight:500;transition:.2s}
+.btn.fill{background:var(--ink);color:var(--bg)}
+.btn:hover{background:var(--acc);border-color:var(--acc);color:#fff}
+.soc{display:flex;gap:20px;margin-top:34px;font-size:14px}
+.soc a{color:var(--mute);text-decoration:none;border-bottom:1px solid var(--line)}
+.soc a:hover{color:var(--acc)}
+.band{background:var(--bg2);max-width:none}
+.band>.in{max-width:1200px;margin:auto}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.filters button{font:inherit;font-size:13px;padding:7px 16px;border:1px solid var(--line);background:none;color:var(--ink);border-radius:99px;cursor:pointer}
+.filters button.on,.filters button:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+.vid{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;transition:.25s}
+.vid:hover{transform:translateY(-4px);border-color:var(--acc)}
+.th{aspect-ratio:16/9;display:flex;align-items:flex-end;justify-content:space-between;padding:12px;color:#fff;position:relative;background:linear-gradient(135deg,hsl(var(--h),55%,26%),hsl(calc(var(--h) + 40),60%,12%))}
+.th i{font-style:normal;font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+.th s{text-decoration:none;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:14px}
+.vid div.t{padding:14px 16px}
+.vid h3{font-size:24px}
+.vid p{margin:4px 0 0;font-size:13px;color:var(--mute)}
+details{border-top:1px solid var(--line);padding:22px 0}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:baseline;gap:20px}
+summary::-webkit-details-marker{display:none}
+summary h3{font-size:clamp(28px,4vw,44px)}
+summary span{font-size:13px;color:var(--mute);text-align:right}
+summary::after{content:"+";font-size:28px;color:var(--acc);margin-left:10px}
+details[open] summary::after{content:"–"}
+.dos{display:grid;grid-template-columns:1fr 2fr;gap:30px;padding-top:22px}
+.dos dl{margin:0;font-size:14px}
+.dos dt{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin-top:12px}
+.dos dd{margin:2px 0 0;color:var(--mute)}
+.dos p{margin:0 0 12px}
+.shop{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.item{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.item .th{aspect-ratio:1/1;align-items:center;justify-content:center;font-family:'Instrument Serif',serif;font-size:30px;text-align:center;padding:20px}
+.item div.t{padding:18px}
+.item small{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+.item h3{font-size:28px;margin:4px 0 8px}
+.item p{margin:0;font-size:14px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips span{padding:10px 18px;border:1px solid var(--line);border-radius:99px;background:var(--card);font-size:14px}
+.chips a{text-decoration:none}
+.chips a:hover{border-color:var(--acc);color:var(--acc)}
+.cl{display:grid;grid-template-columns:200px 1fr;gap:20px;padding:18px 0;border-top:1px solid var(--line)}
+.cl b{font-family:'Instrument Serif',serif;font-size:24px;font-weight:400}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:50px}
+.row{display:grid;grid-template-columns:130px 1fr;gap:14px;padding:14px 0;border-top:1px solid var(--line);font-size:15px}
+.row em{font-style:normal;color:var(--mute);font-size:13px}
+.row b{font-weight:500}.row span{display:block;color:var(--mute);font-size:14px}
+h3.sub{font-size:30px;margin:0 0 10px}
+.sk{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.sk div{padding:16px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.sk small{display:block;color:var(--mute);font-size:12px;margin-top:2px}
+form{display:grid;gap:14px}
+input,textarea{font:inherit;width:100%;padding:14px 16px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px}
+input:focus,textarea:focus{outline:2px solid var(--acc);outline-offset:1px}
+.big{font-family:'Instrument Serif',serif;font-size:clamp(26px,4vw,40px);text-decoration:none;display:block;margin-bottom:6px}
+.big:hover{color:var(--acc)}
+footer{padding:30px 5vw;text-align:center;font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
+.dossier{background:#111;color:#f4f1ea;border-radius:16px;border-top:6px solid var(--r);padding:clamp(24px,5vw,60px);--r:#d41414;--m:#a9a49a;--c:#1c1b1a;--l:#2b2927}
+.dossier h2,.dossier h3,.bb{font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;line-height:.95}
+.dossier h2{font-size:clamp(54px,9vw,120px);margin:0 0 14px;color:#fff}
+.dossier h2 em{color:var(--r);font-style:normal}
+.dossier h3{font-size:clamp(32px,4vw,46px);margin:60px 0 18px;display:flex;align-items:center;gap:12px;color:#fff}
+.dossier h3::before{content:"";width:10px;height:30px;border-radius:5px;background:var(--r)}
+.dossier p{color:var(--m);max-width:760px}.dossier p b{color:#fff}
+.dossier .kick{font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#fff;font-size:15px}
+.dmeta{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin:26px 0}
+.dmeta small,.tile small,.quote small{display:block;color:var(--m);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.dmeta b{font-size:14px;text-transform:uppercase;color:#fff}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:26px 0}
+.tile,.card,.bc{background:var(--c);border:1px solid var(--l);border-radius:12px;padding:16px}
+.tile .bb{font-size:44px;color:#fff;display:block}
+.quote{border-radius:14px;padding:clamp(40px,8vw,90px) clamp(20px,4vw,40px) 28px;background:linear-gradient(180deg,#0000 10%,#000c),radial-gradient(circle at 70% 20%,color-mix(in srgb,var(--r) 55%,#000),#120d0d 75%);margin:26px 0}
+.quote .bb{font-size:clamp(30px,5vw,56px);color:#fff;max-width:720px;margin-top:6px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.tabs button{font:inherit;font-size:13px;font-weight:700;padding:9px 18px;border-radius:99px;border:1px solid var(--l);background:none;color:#f4f1ea;cursor:pointer}
+.tabs button.on{background:var(--r);border-color:var(--r)}
+.ep{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;align-items:stretch}
+.cover{min-height:220px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;position:relative}
+.cover .ca{font-family:'Instrument Serif',serif;font-size:34px;line-height:1}
+.cover .bb{font-size:clamp(40px,6vw,64px)}
+.cover .tag{background:#d41414;font-family:'Bebas Neue',sans-serif;padding:2px 10px;font-size:18px;letter-spacing:.06em}
+.cover i{font-style:normal;font-size:11px;letter-spacing:.2em;position:absolute;bottom:12px;opacity:.7}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cards3{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.card small{display:block;color:var(--m);font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px}
+.card b{display:block;color:#fff;font-size:15px;text-transform:uppercase;margin-bottom:6px}
+.card.red{background:var(--r)}.card.red small,.card.red p{color:#ffe3df}.card.red b{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:34px;line-height:1}
+.card p{margin:0;font-size:14px}
+.li{display:grid;grid-template-columns:70px 1fr;gap:10px;padding:16px 0;border-top:1px solid var(--l)}
+.li .bb{font-size:44px;color:var(--r)}
+.li b{display:block;text-transform:uppercase;font-size:15px;color:#fff}
+.li span:last-child{color:var(--m);font-size:14px}
+.bars{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.bc>b{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#fff}
+.br{display:grid;grid-template-columns:42px 1fr 56px;gap:10px;align-items:center;font-size:12px;color:var(--m);margin-top:10px}
+.br u{display:block;height:8px;border-radius:5px;background:var(--r)}
+.br em{font-style:normal;text-align:right;color:#fff}
+@media(max-width:760px){.ep{grid-template-columns:1fr}.li{grid-template-columns:50px 1fr}}
+button.vid{font:inherit;color:inherit;text-align:left;padding:0;cursor:pointer;width:100%}
+.modal{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.85);overflow-y:auto;padding:calc(env(safe-area-inset-top,0px) + 14px) 14px calc(env(safe-area-inset-bottom,0px) + 14px)}
+.modal[hidden]{display:none}
+.mbox{max-width:1100px;margin:auto;display:flex;flex-direction:column;align-items:flex-end}
+#dmc{width:100%}
+.x{position:sticky;top:6px;z-index:2;margin-bottom:10px;font:inherit;font-size:13px;font-weight:700;padding:9px 18px;border-radius:99px;border:1px solid #fff;background:#111;color:#fff;cursor:pointer}
+.ep.solo{grid-template-columns:1fr}
+.hero2{max-width:1200px;margin:auto;padding:22px 5vw 36px}
+.nle{--n0:#131315;--n1:#1c1c1f;--n2:#26262a;--nl:#38383d;--nt:#ebe8e2;--nm:#8f8c85;background:var(--n0);color:var(--nt);border:1px solid var(--nl);border-radius:12px;overflow:hidden;box-shadow:0 24px 60px -24px rgba(0,0,0,.55)}
+.nle .bar{display:flex;align-items:center;gap:14px;padding:9px 14px;background:var(--n1);border-bottom:1px solid var(--nl);font-size:12px;color:var(--nm)}
+.dots{display:flex;gap:6px}.dots i{width:10px;height:10px;border-radius:50%;background:#4a4a50}.dots i:first-child{background:var(--acc)}
+.nle .bar b{font-weight:500;color:var(--nt);flex:1;text-align:center}
+.ws{display:flex;gap:12px}.ws u{text-decoration:none}.ws u:first-child{color:var(--acc)}
+.mid{display:grid;grid-template-columns:1fr 250px}
+.mon{border-right:1px solid var(--nl)}
+.screen{height:clamp(230px,32vw,340px);position:relative;display:grid;place-items:center;text-align:center;padding:30px;background:radial-gradient(ellipse at 30% 20%,color-mix(in srgb,var(--acc) 28%,transparent),transparent 60%),#0a0a0b;margin:12px;border-radius:6px;outline:1px solid var(--nl)}
+.screen::before{content:"";position:absolute;inset:7%;border:1px dashed #ffffff22;pointer-events:none}
+.ov{position:absolute;top:10px;left:14px;font-size:10px;letter-spacing:.14em;color:var(--nm)}
+.ttl h1{font-size:clamp(40px,7.5vw,96px);color:#fff;letter-spacing:-.01em}
+.ttl p{font-size:clamp(15px,2.2vw,22px);margin:10px 0 18px;color:var(--nt)}
+.pills{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.pills span{display:inline-flex;align-items:center;gap:8px;font-size:12px;padding:6px 14px;border:1px solid #ffffff33;border-radius:99px;color:#ffffffcc}
+.live{width:8px;height:8px;border-radius:50%;background:#37d67a;box-shadow:0 0 8px #37d67a}
+.ctl{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:0 16px 12px;font-size:12px;color:var(--nm)}
+.ctl button{font:inherit;width:34px;height:28px;border:1px solid var(--nl);background:var(--n2);color:var(--nt);border-radius:6px;cursor:pointer;font-size:11px}
+#tc{font-family:ui-monospace,Menlo,monospace;font-size:20px;color:var(--acc);letter-spacing:.05em}
+.pnl{padding:14px;display:flex;flex-direction:column;gap:10px;background:var(--n1)}
+.pnl small{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--nm)}
+.ic{display:flex;flex-wrap:wrap;gap:12px}
+.ic a{display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border:1px solid var(--line);border-radius:99px;text-decoration:none;font-size:14px;transition:.2s}
+.ic svg{width:18px;height:18px;fill:currentColor;flex:none}
+.ic a:hover{color:var(--acc);border-color:var(--acc)}
+.pnl .ic{flex-direction:column;flex-wrap:nowrap;gap:8px}
+.pnl .ic a{border-radius:8px;background:var(--n2);border-color:var(--nl);color:var(--nt)}
+.pnl .btn{margin-top:auto;text-align:center;border-radius:8px;color:#fff;border-color:var(--acc);background:var(--acc)}
+.pnl .btn:hover{background:#fff;color:#111;border-color:#fff}
+.tlw{overflow-x:auto;border-top:1px solid var(--nl);background:var(--n0)}
+.tlin{position:relative;min-width:640px;padding:6px 10px 10px 0}
+.trk{display:grid;grid-template-columns:40px 1fr;height:26px;margin-top:3px}
+.lb{font-size:10px;color:var(--nm);display:grid;place-items:center}
+.lane{position:relative;background:var(--n1);border-radius:3px}
+.ruler{background:none;height:22px;background-image:repeating-linear-gradient(90deg,#4a4a50 0 1px,transparent 1px 4.1667%);background-size:100% 40%;background-repeat:no-repeat;background-position:bottom}
+.ruler span{position:absolute;top:0;font-size:9px;color:var(--nm);transform:translateX(3px)}
+.clip{position:absolute;top:2px;bottom:2px;border-radius:3px;padding:0 8px;font-size:11px;line-height:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff;text-decoration:none}
+.v1{background:#2f6f9f;box-shadow:inset 0 0 0 1px #ffffff2e}a.v1:hover{background:var(--acc)}
+.v2{background:#7a4fa3}.v3{background:#b0562f}
+.au{background:#24624c}
+.trk.au .clip{color:#bfe9d6;background-image:repeating-linear-gradient(90deg,#ffffff55 0 2px,transparent 2px 5px);background-size:100% 45%;background-repeat:no-repeat;background-position:center}
+.ph{position:absolute;top:6px;bottom:6px;width:2px;background:var(--acc);pointer-events:none;z-index:3}
+.ph::before{content:"";position:absolute;top:-2px;left:-5px;border:6px solid transparent;border-top:8px solid var(--acc);border-bottom:0}
+@media(max-width:760px){.mid{grid-template-columns:1fr}.mon{border-right:0}.pnl{border-top:1px solid var(--nl)}.nle .bar b{text-align:left}.ws{display:none}}
+@media(max-width:760px){.dos,.two,.cl{grid-template-columns:1fr}.two{gap:40px}section{padding:64px 5vw}.row{grid-template-columns:1fr;gap:2px}summary span{display:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-li" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0z"/></symbol><symbol id="i-vi" viewBox="0 0 24 24"><path d="M23.977 6.416c-.105 2.338-1.739 5.543-4.894 9.609-3.268 4.247-6.026 6.37-8.29 6.37-1.409 0-2.578-1.294-3.553-3.881L5.322 11.4C4.603 8.816 3.834 7.522 3.01 7.522c-.179 0-.806.378-1.881 1.132L0 7.197a315.065 315.065 0 0 0 3.501-3.123C5.08 2.701 6.266 1.984 7.055 1.91c1.867-.18 3.016 1.1 3.447 3.838.465 2.953.789 4.789.971 5.507.539 2.45 1.131 3.674 1.776 3.674.502 0 1.256-.796 2.265-2.385 1.004-1.589 1.54-2.797 1.612-3.628.144-1.371-.395-2.061-1.614-2.061-.574 0-1.167.121-1.777.391 1.186-3.868 3.434-5.757 6.762-5.637 2.473.06 3.628 1.664 3.493 4.797z"/></symbol><symbol id="i-yt" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></symbol></svg>
+<nav><b>Ilyes Barbou</b><div><a href="#work">Work</a><a href="#cases">Case files</a><a href="#merch">Merch</a><a href="#clients">Clients</a><a href="#resume">Resume</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div></nav>
+
+<section class="hero2">
+<div class="nle">
+<div class="bar"><span class="dots"><i></i><i></i><i></i></span><b>ilyes-barbou · Sequence 01</b><span class="ws"><u>Edit</u><u>Color</u><u>Audio</u></span></div>
+<div class="mid">
+<div class="mon"><div class="screen"><small class="ov">PROGRAM · 1920×1080 · 25 FPS</small><div class="ttl"><h1>Ilyes Barbou</h1><p>Video Editor &amp; Creative Director</p><div class="pills"><span>Based in Tunisia</span><span><i class="live"></i>Available worldwide</span></div></div></div>
+<div class="ctl"><button id="pp" type="button" aria-label="Play or pause">❚❚</button><span id="tc">01:00:00:00</span><span class="fit">Fit</span></div></div>
+<aside class="pnl"><small>Links</small><div class="ic"><a href="https://www.linkedin.com/in/ilyes-barbou" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><use href="#i-li"/></svg>LinkedIn</a><a href="https://vimeo.com/illass" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><use href="#i-vi"/></svg>Vimeo</a><a href="https://www.youtube.com/channel/UC2bQdBSvMuYLxqREnQ5RvQQ" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><use href="#i-yt"/></svg>YouTube</a></div><a class="btn fill" href="https://ilyesbarbou.netlify.app/assets%5Cimages%5CCVca_IlyesBarbou_March2025.pdf" target="_blank" rel="noopener">Download CV (PDF)</a></aside>
+</div>
+<div class="tlw"><div class="tlin" id="tlin"><div class="trk"><span class="lb"></span><div class="lane ruler" id="rl"></div></div>
+<div class="trk"><span class="lb">V3</span><div class="lane"><span class="clip v3" style="left:20%;width:26%">Lass’ Special Edition</span><span class="clip v3" style="left:60%;width:20%">Motion design</span></div></div><div class="trk"><span class="lb">V2</span><div class="lane"><span class="clip v2" style="left:4%;width:26%">Beb El Rezk</span><span class="clip v2" style="left:31%;width:21%">CA Symphony</span><span class="clip v2" style="left:54%;width:18%">Access Denied</span><span class="clip v2" style="left:74%;width:18%">Knots</span></div></div><div class="trk"><span class="lb">V1</span><div class="lane"><a class="clip v1" style="left:0%;width:15.5%" href="#work">Work</a><a class="clip v1" style="left:16%;width:17.5%" href="#cases">Case files</a><a class="clip v1" style="left:34%;width:13.5%" href="#merch">Merch</a><a class="clip v1" style="left:48%;width:13.5%" href="#clients">Clients</a><a class="clip v1" style="left:62%;width:15.5%" href="#resume">Resume</a><a class="clip v1" style="left:78%;width:11.5%" href="#skills">Skills</a><a class="clip v1" style="left:90%;width:10%" href="#contact">Contact</a></div></div><div class="trk au"><span class="lb">A1</span><div class="lane"><span class="clip au" style="left:0%;width:100%">Interview · sync</span></div></div><div class="trk au"><span class="lb">A2</span><div class="lane"><span class="clip au" style="left:8%;width:88%">Music bed</span></div></div><div class="ph" id="ph"></div></div></div>
+</div>
+</section>
+
+<section class="band" id="work"><div class="in">
+<div class="eyebrow">Selected work</div><h2>Films I’ve edited</h2>
+<div class="filters" id="filters"></div>
+<div class="grid" id="vids"></div>
+</div></section>
+
+<section id="cases">
+<div class="eyebrow">Creative case files</div><h2>Behind the projects</h2>
+<p style="color:var(--mute);max-width:620px;margin:-14px 0 30px">Tap a project to open its full creative case file.</p>
+<div class="grid" id="pgrid"></div>
+<div class="modal" id="dm" hidden><div class="mbox"><button class="x" type="button">✕ Close</button><div id="dmc"></div></div></div>
+</section>
+
+<section class="band" id="merch"><div class="in">
+<div class="eyebrow">Wear design</div><h2>Lass’ Special Edition</h2>
+<p style="max-width:620px;color:var(--mute);margin:-14px 0 30px">Apparel I designed as personal manifestos: each piece carries a story about film school, resistance and belonging.</p>
+<div class="grid shop" id="shop"></div>
+</div></section>
+
+<section id="clients">
+<div class="eyebrow">Trusted by</div><h2>Clients & partners</h2>
+<div id="clientList"></div>
+</section>
+
+<section class="band" id="resume"><div class="in">
+<div class="eyebrow">Resume</div><h2>Experience & education</h2>
+<div class="two">
+<div>
+<h3 class="sub">Professional experience</h3>
+<div class="row"><em>Feb 2025 – now</em><div><b>Head of Production</b><span>Club Africain</span></div></div>
+<div class="row"><em>2017 – now</em><div><b>Video Editor, Graphic Designer & Community Manager</b><span>Freelance</span></div></div>
+<div class="row"><em>Jul 2022 – Nov 2023</em><div><b>Senior Video Editor</b><span>Club Africain</span></div></div>
+<div class="row"><em>Jun 2022 – Aug 2023</em><div><b>Senior Video Editor</b><span>Iris Production</span></div></div>
+<h3 class="sub" style="margin-top:40px">Internships</h3>
+<div class="row"><em>Apr – Jun 2022</em><div><b>Junior Video Editor</b><span>Iris Production</span></div></div>
+<div class="row"><em>Mar 2022</em><div><b>Digital Trainee</b><span>Attessia TV</span></div></div>
+<div class="row"><em>Dec 2021</em><div><b>Trainee Video Editor</b><span>Tunis Fashion Week, Tozeur</span></div></div>
+<div class="row"><em>Oct 2021</em><div><b>Trainee Video Editor</b><span>JCC Carthage Film Festival</span></div></div>
+<div class="row"><em>Feb 2021</em><div><b>Junior Video Editor</b><span>Rive Gauche Rive Droite Marketing</span></div></div>
+<div class="row"><em>Dec 2020</em><div><b>Trainee Video Editor</b><span>JCC Carthage Film Festival</span></div></div>
+<div class="row"><em>Oct 2019</em><div><b>Observational internship</b><span>JCC Carthage Film Festival</span></div></div>
+</div>
+<div>
+<h3 class="sub">Volunteering</h3>
+<div class="row"><em>Apr 2021 – now</em><div><b>Communication department</b><span>Association Lotos pour la Culture et les Arts</span></div></div>
+<div class="row"><em>Mar – Jun 2021</em><div><b>Communication Manager</b><span>Union des Étudiants Clubistes</span></div></div>
+<div class="row"><em>Feb – Jul 2021</em><div><b>Digital Communication Manager</b><span>Club Africain (Minifootball)</span></div></div>
+<div class="row"><em>2013 – 2017</em><div><b>Community Manager</b><span>Club Africain Supporters, Djerba</span></div></div>
+<h3 class="sub" style="margin-top:40px">Education</h3>
+<div class="row"><em>Oct 2024</em><div><b>Ciné Nomad School</b><span>La CinéFabrique, Lyon: multicultural short-film residency</span></div></div>
+<div class="row"><em>2022 – 2024</em><div><b>Master’s in Cinema & Audiovisual (Editing)</b><span>ESAC</span></div></div>
+<div class="row"><em>2019 – 2022</em><div><b>Bachelor’s in Cinema & Audiovisual (Editing)</b><span>Université Centrale</span></div></div>
+<h3 class="sub" style="margin-top:40px">Certifications</h3>
+<div class="row"><em>2021</em><div><b>Aptis General · Entrepreneurship · Digital Advertising · Communication & Collaboration</b><span>British Council, Honoris United Universities, Edraak</span></div></div>
+<div class="row"><em>2020</em><div><b>Montage: Technical & Creative Vision</b><span>Al Jazeera e-learning</span></div></div>
+</div>
+</div>
+</div></section>
+
+<section id="skills">
+<div class="eyebrow">Toolbox</div><h2>Technical skills</h2>
+<div class="sk" id="skList"></div>
+<p style="color:var(--mute);margin-top:28px">Also: storytelling & pacing · motion design · brand identity · community management · copywriting</p>
+</section>
+
+<section class="band" id="contact"><div class="in">
+<div class="eyebrow">Contact</div><h2>Let’s make something.</h2>
+<div class="two">
+<div>
+<a class="big" href="mailto:ilyesbarbou@gmail.com">ilyesbarbou@gmail.com</a>
+<a class="big" href="tel:+21629799413">+216 29 799 413</a>
+<div class="ic"><a href="https://www.linkedin.com/in/ilyes-barbou" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><use href="#i-li"/></svg>LinkedIn</a><a href="https://vimeo.com/illass" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><use href="#i-vi"/></svg>Vimeo</a><a href="https://www.youtube.com/channel/UC2bQdBSvMuYLxqREnQ5RvQQ" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><use href="#i-yt"/></svg>YouTube</a></div>
+<p style="color:var(--mute);margin-top:30px;font-family:'Instrument Serif',serif;font-size:22px">It’s what’s behind the creation that counts.</p>
+</div>
+<form id="cf">
+<input id="n" placeholder="Your name" required>
+<input id="e" type="email" placeholder="Your email" required>
+<input id="s" placeholder="Subject">
+<textarea id="m" rows="5" placeholder="Your message" required></textarea>
+<button class="btn fill" type="submit" style="font:inherit;cursor:pointer">Send message</button>
+</form>
+</div>
+</div></section>
+<footer>© 2026 Ilyes Barbou. All rights reserved.</footer>
+
+<script>
+const V=[
+["Beb El Rezk","TV Series","Al Watania 1 · 20 episodes","https://www.youtube.com/watch?v=pNBuihm7Gtc"],
+["Bag of Bones","Art","Artiphany · Brika Agency","https://www.kickstarter.com/projects/artiphany/bag-of-bones-playing-cards"],
+["Tunisian National Book Fair","Culture","Ministry of Culture","https://www.facebook.com/FoireNationaleDuLivreTunisien/videos/901484331100880"],
+["Access Denied","Cinema","Feature documentary","https://vimeo.com/753759397"],
+["N°111 Zina","Cinema","Short fiction","https://vimeo.com/751762391"],
+["Izanami","Cinema","Short fiction","https://vimeo.com/751761195"],
+["The Choice","Cinema","Short fiction","https://vimeo.com/751765509"],
+["The Words We Don’t Say","Cinema","ATSR · Iris Production","https://vimeo.com/960471944"],
+["Knots","Cinema","Short fiction","https://vimeo.com/982530790"],
+["CA Symphony","Culture","Club Africain · Lefri9i Play","https://vimeo.com/1068577436"],
+["Chokran — شكرا","TV Show","Telvza TV · Pulse Prod","https://www.youtube.com/embed/H5wWbMt_56U"],
+["Handball Jersey Reveal","Sports","Boutique Lefri9i","https://vimeo.com/1008803301"],
+["Inside El Derby","Sports","Club Africain · Lefri9i Play","https://www.youtube.com/watch?v=IPPp1SjgxVY"],
+["Live Streaming Intro","Sports","Motion design · Club Africain","https://vimeo.com/786978695"],
+["RAW Exhibition","Art","Musk & Amber · Brika Agency","https://www.instagram.com/reel/CqBR99LIGsB/"],
+["AI Hack Tunisia","Tech","After movie · Innov’i EU4Innovation","https://www.facebook.com/irisprod01/posts/pfbid0TMcYNYyf5fvpfQHXYEHahz3UDpSZRYKbc8sAt4dEJuzo9VTJUaH2jp4PDECcXDYzl"],
+["Point Doc 2K22","Culture","Doc House · Ocean Studio","https://www.youtube.com/watch?v=EoYcDORWsUg"],
+["JCC 2K21 Feedbacks","Culture","Carthage Film Festival","https://www.facebook.com/JCC.TN/videos/459171105782572"],
+["Tunisia Fashion Week 2K21","Fashion","After movie","https://www.youtube.com/watch?v=fW055fp7lgM"],
+["Hadhara","Music","Lefriki Musical Group","https://www.youtube.com/watch?v=EXvynJxgZQ8"]];
+const cats=["All",...new Set(V.map(v=>v[1]))];
+const $=id=>document.getElementById(id);
+function show(c){
+ $("vids").innerHTML=V.filter(v=>c=="All"||v[1]==c).map(v=>{const h=(v[0].length*37+v[1].length*53)%360;
+ return `<a class="vid" href="${v[3]}" target="_blank" rel="noopener"><div class="th" style="--h:${h}"><i>${v[1]}</i><s>▶</s></div><div class="t"><h3>${v[0]}</h3><p>${v[2]}</p></div></a>`}).join("");
+ [...$("filters").children].forEach(b=>b.classList.toggle("on",b.textContent==c));
+}
+$("filters").innerHTML=cats.map(c=>`<button>${c}</button>`).join("");
+$("filters").onclick=e=>{if(e.target.tagName=="BUTTON")show(e.target.textContent)};
+show("All");
+
+const cd=(a,r)=>`<div class="cards3">${a.map((x,i)=>`<div class="card${r&&!i?" red":""}">${x[2]?`<small>${x[2]}</small>`:""}<b>${x[0]}</b><p>${x[1]}</p></div>`).join("")}</div>`;
+const li=a=>a.map((x,i)=>`<div class="li"><span class="bb">0${i+1}</span><div><b>${x[0]}</b><span>${x[1]}</span></div></div>`).join("");
+const brs=a=>`<div class="bars">${a.map(b=>`<div class="bc"><b>${b[0]}</b>${b[1].map((v,i)=>`<div class="br"><span>EP. ${i+1}</span><u style="width:${v/Math.max(...b[1])*100}%"></u><em>${b[2][i]}</em></div>`).join("")}</div>`).join("")}</div>`;
+const ps=a=>(a||[]).map(x=>`<p>${x}</p>`).join("");
+const dm=a=>`<div class="dmeta">${a.map(m=>`<div><small>${m[0]}</small><b>${m[1]}</b></div>`).join("")}</div>`;
+const qt=q=>q?`<div class="quote"><small>${q[0]}</small><div class="bb">${q[1]}</div></div>`:"";
+const btn=u=>u?`<p><a class="btn" style="color:#fff;border-color:#fff" href="${u}" target="_blank" rel="noopener">Watch ▶</a></p>`:"";
+const ch=c=>`<div class="ep${c.st?"":" solo"}"><div class="cover" style="background:${c.bg}">${c.a?`<span class="ca">${c.a}</span>`:""}<span class="bb">${c.b}</span>${c.tag?`<span class="tag">${c.tag}</span>`:""}<i>${c.f||""}</i></div>${c.st?`<div class="stats">${c.st.map(s=>`<div class="tile"><span class="bb">${s[1]}</span><small>${s[0]}</small></div>`).join("")}</div>`:""}</div>${dm(c.m)}${ps(c.t)}${qt(c.q)}${btn(c.u)}`;
+const sec=s=>`<h3>${s.h}</h3>${s.p?`<p>${s.p}</p>`:""}${s.t=="cards"?cd(s.i,s.red):s.t=="list"?li(s.i):s.t=="bars"?brs(s.i):""}${s.a?`<p style="margin-top:18px">${s.a}</p>`:""}`;
+const render=p=>`<div class="dossier" style="--r:${p.c}"><div class="eyebrow" style="color:var(--r)">${p.k}</div><h2>${p.h}</h2><p class="kick">${p.tl}</p>${dm(p.m)}${ps(p.i)}${p.tiles?`<div class="tiles">${p.tiles.map(t=>`<div class="tile"><span class="bb">${t[0]}</span><small>${t[1]}</small></div>`).join("")}</div>`:""}${qt(p.q)}${p.ch?`<h3>${p.ch.h}</h3>${p.ch.p?`<p>${p.ch.p}</p>`:""}${p.ch.i.length>1?`<div class="tabs">${p.ch.i.map((c,i)=>`<button class="${i?"":"on"}" data-t="${i}">${c.tab}</button>`).join("")}</div>`:""}<div id="epBox">${ch(p.ch.i[0])}</div>`:""}${(p.s||[]).map(sec).join("")}${p.ch?"":btn(p.u)}</div>`;
+
+const bar=[["Runtime",[6.77,8.63,8.62],["6:46","8:38","8:37"]],["Views",[179.6,183.1,177.3],["179.6K","183.1K","177.3K"]],["Likes",[11.6,8.9,11.3],["11.6K","8.9K","11.3K"]],["Likes per view",[6.5,4.9,6.4],["6.5%","4.9%","6.4%"]],["Shares",[696,430,288],["696","430","288"]],["Comments",[352,236,109],["352","236","109"]]];
+const cst=(r,v,l,lp,c,s)=>[["Runtime",r],["Views",v],["Likes",l],["Likes per view",lp],["Comments",c],["Shares",s]];
+const g=(c1,c2)=>`radial-gradient(circle at 50% 40%,${c1},${c2} 80%)`;
+
+const P=[
+{n:"CA Symphony",c:"#d41414",k:"Case study · Documentary storytelling for digital",h:"CA Symphony:<br>Rethinking <em>event</em> coverage",tl:"Three editions of a symphonic concert, three documentary-inspired films",
+m:[["Format","Films for digital: 6:46, 8:38 and 8:37"],["Approach","Testimony, atmosphere and emotion over a promotional recap"],["Production · Client · Editor","Lefri9i Play · Club Africain & Socios Clubistes · Ilyes Barbou"]],
+i:["<b>Most event films answer “what happened?”. These three films answer “what did it feel like to be there?”.</b> Events are usually covered through the official speech and a rhythmic best-of. The CA Symphony films borrow the language of documentary (testimony, observation, silence, detail) to tell an event on digital platforms.","<b>They are not documentaries in the strict sense.</b> They are films inspired by the documentary style, designed for digital audiences."],
+tiles:[["3","Films"],["3","Editions"],["24 min","Total runtime"],["540K","Views combined"]],
+q:["The principle","An event is not what happens on stage. It is what people live."],
+ch:{h:"The project",p:"<b>CA Symphony</b> is a symphonic concert organised by <b>Socios Clubiste</b> with the Les Solistes Philharmonic Orchestra, to finance Club Africain’s projects. Three editions so far, each in a historic setting.",i:[
+{tab:"Vol. 1 · The Harmony of History",bg:g("#8a8a8a","#101010"),a:"CA",b:"SYMPHONY",tag:"THE HARMONY OF HISTORY",f:"BLACK & WHITE",st:cst("6:46","179.6K","11.6K","6.5%","352","696"),m:[["Edition","Vol. 1, 18 March 2025"],["Venue","Municipal Theatre of Tunis"],["Closing shot","The audience leaving the theatre, singing."]],t:["The first film is the <b>prototype</b>: testimonies from organisers, audience and musicians, recurring music and an edit that builds a story. The black-and-white artwork treats the evening as heritage.","It closes on the audience leaving, still singing: <b>the concert is over, the song is not</b>. It leads the series on likes per view, comments and shares."],q:["Key idea","The concert ends. The song doesn’t."],u:"https://vimeo.com/1068577436"},
+{tab:"Vol. 2 · Beyond the First Note",bg:g("#b3180d","#000"),a:"CA",b:"SYMPHONY",tag:"BEYOND THE FIRST NOTE",f:"RED & BLACK",st:cst("8:38","183.1K","8.9K","4.9%","236","430"),m:[["Edition","Vol. 2, 6 September 2025"],["Venue","Oudhna Amphitheatre"],["Closing shot","A few orchestra members singing, filmed after the concert and the audience’s departure."]],t:["The second film asks <b>what comes after a successful debut</b>. The open-air Roman amphitheatre widens the frame, and at 8:38 it leaves the most room for testimony.","When the closing interview ends, a few musicians start to sing: <b>the musicians answer the audience in its own language</b>. Highest view count of the series."],q:["Key idea","The musicians sing back."]},
+{tab:"Vol. 3 · Crescendo",bg:g("#ff3b1f","#0a0000"),a:"CA",b:"SYMPHONY",tag:"CRESCENDO",f:"DEEP RED",st:cst("8:37","177.3K","11.3K","6.4%","109","288"),m:[["Edition","Vol. 3, 28 August 2026"],["Venue","Roman Theatre of Carthage"],["Closing shot","A near one-minute sequence shot of a pianist immersed in his playing, during the concert."]],t:["The third film has the <b>grandest setting</b>. The title borrows the musical term for a gradual rise in intensity, and the tagline, Remember. Believe. Belong., states the values of the series.","Where the first two end after the concert, this one ends <b>inside it</b>: no cut, real time, a last act of trust in the viewer’s attention."],q:["Key idea","One uncut minute inside the music."]}]},
+s:[{h:"Core philosophy",t:"cards",red:1,i:[["The mini-documentary as a digital asset.","At 6:46 to 8:38, longer than a typical social recap, each film still reached about 180K views.","The thesis"],["Narrative over summary","A story replaces a recap: the film builds meaning instead of chaining attractive shots."],["Authenticity and emotion","Spontaneous reactions and quiet exchanges give a human dimension that cannot be staged."],["People first","Organisers, musicians, volunteers and audience become the protagonists."],["Credibility","A documentary approach earns more trust than an advertising film."],["A durable asset","A promo ages fast. A film built on stories and values stays relevant for years."]]},
+{h:"The documentary toolkit",t:"list",i:[["Behind the scenes","The preparation and the work behind the evening."],["Short, natural interviews","Organisers, musicians and audience speak in their own words."],["Interactions","Exchanges between participants matter as much as the performance."],["Details","Hands, glances, objects and surroundings carry what wide shots cannot."],["Voice","Narration comes from the testimonies, or from a voice-over."],["Progressive edit","The montage builds meaning step by step."],["Real time","An uninterrupted take of almost a minute in Vol. 3."]]},
+{h:"One grammar, three films",t:"cards",i:[["One editing style","Same pacing and treatment of testimony and silence."],["Many voices","Short interviews in every episode."],["A sonic signature","A few background tracks return in all three films."],["A constant lockup","Same title mark and episode tag, only the colour rises, like a crescendo."]]},
+{h:"The closing shot",p:"<b>Each film ends on a human moment, not on the final applause.</b>",t:"list",i:[["Episode 1","The audience leaving the theatre, singing."],["Episode 2","Orchestra members singing once the audience had gone."],["Episode 3","A pianist completely immersed in his playing."]],a:"From the many to the one: the scale narrows while the intensity rises."},
+{h:"Performance",p:"Figures supplied for the three films. Platform and date of measurement are not specified.",t:"bars",i:bar,a:"<b>About 24 minutes of film, 540K views, 31.8K likes, 1,414 shares and 697 comments.</b> Views stay within about 3% of each other."},
+{h:"Audience reactions",p:"A selection of 20 supporter comments under the films on Facebook.",t:"cards",i:[["The craft","Editing, shots and quality are named in comment after comment."],["The emotion","Belonging, history and love of the club."],["The ask","One viewer asks Netflix for a documentary on Club Africain."]]},
+{h:"What the project shows",t:"list",i:[["Cover the people","Organisers, musicians and audience carry the story."],["Keep one grammar","Same editing, music and lockup make a series."],["End on a human moment","The last shot carries the memory."],["Let the venue speak","Each venue brings its own weight."],["Build assets, not posts","Still relevant long after the concerts."]]}]},
+
+{n:"Beb El Rezk",c:"#e0a526",k:"TV series · 2024",h:"Beb El <em>Rezk</em>",tl:"Twenty episodes for national prime-time television",
+m:[["Director","Heifel Ben Youssef"],["My role","Video Editor"],["Broadcast","Al Watania 1, Ramadan 2024"]],
+i:["After an exile of 23 years, Slim returns to Tunisia to bury his father and resume work on the family farm. He discovers that his first love is married to his father’s partner, a man whose fortune was built on corruption and exploitation. The series explores rural and urban life through the hostility between the two men."],
+tiles:[["20","Episodes"],["2024","Ramadan season"]],q:["Why it matters","A milestone in my journey as a film editor: 20 episodes cut with a talented team."],u:"https://www.youtube.com/watch?v=pNBuihm7Gtc"},
+
+{n:"Access Denied",c:"#2e9c7a",k:"Feature documentary · 2022",h:"Access <em>Denied</em>",tl:"My first feature, dedicated to those still fighting in this country",
+m:[["Director","Heifel Ben Youssef"],["My role","Editor"],["Year","2022"]],
+i:["Ramzi is a young Tunisian with Tourette syndrome. His only remedy is cannabis, a banned substance in Tunisia. He fights for the right to a treatment license, and discovers the world of theatre."],
+tiles:[["1st","Feature edit"],["2022","JCC official competition"]],q:["Why it matters","Edited right after my end-of-studies internship: the director’s trust, and an audience won over."],u:"https://vimeo.com/753759397"},
+
+{n:"Knots",c:"#7b5ad4",k:"Short fiction · 2024",h:"<em>Knots</em>",tl:"A boy, a garage and unauthorized therapy sessions",
+m:[["Director","Ghazi Arfaoui"],["My role","Editor"],["Year","2024"]],
+i:["Passionate about psychoanalysis, Saber, a young boy, conducts unauthorized therapy sessions in exchange for medication from his parents’ garage."],q:["Creative note","A tight, character-driven cut where rhythm and silence carry the humor and the unease."],u:"https://vimeo.com/982530790"},
+
+{n:"Bag of Bones",c:"#3a86d4",k:"Art · Kickstarter campaign",h:"Bag of <em>Bones</em>",tl:"A campaign film for a hand-illustrated deck of playing cards",
+m:[["Client","Artiphany"],["Produced by","Brika Agency"],["Editors","Ilyes Barbou, co-edited with Ahmed Oueslati"]],
+i:["A campaign video designed to launch a deck of illustrated playing cards on Kickstarter."],q:["Creative note","Pacing and transitions built around the artwork, so each card gets its moment."],u:"https://vimeo.com/980019231"},
+
+{n:"Film school trilogy",c:"#cc4f9a",k:"Short fiction · Université Centrale · 2022",h:"Where it <em>started</em>",tl:"Three end-of-term shorts edited under tight schedules",
+m:[["Format","Three short fictions"],["School","Université Centrale"],["My role","Editor"]],
+i:["Three films, three lessons: a first edit under pressure, a second under tighter deadlines, and a closing chapter before entering professional cinema."],
+ch:{h:"The three films",i:[
+{tab:"N°111 Zina",bg:g("#cc4f9a","#120610"),b:"N°111 ZINA",tag:"SHORT FICTION",f:"2022",m:[["Director","Wajdi Ben Rekhaies"],["Year","2022"],["My role","Editor"]],t:["After a pandemic has taken over the world, Youssef believes he is the only survivor on earth until he meets Zina.","My end-of-term project and my first short film as an editor: the thrill and pressure of perfecting every frame."],q:["Milestone","The film received the jury’s best rating: the beginning of my career."],u:"https://vimeo.com/751762391"},
+{tab:"Izanami",bg:g("#8d3dc4","#0b0612"),b:"IZANAMI",tag:"SHORT FICTION",f:"2022",m:[["Director","Mohamed Refki Ayech"],["Year","2022"],["My role","Editor"]],t:["The marital relationship between Maram and Sofien is not looking good. One day, at 7 p.m., an event upsets the couple’s life.","My second end-of-term project: editing two shorts under pressure."],q:["What it taught me","To thrive under tight schedules and deliver quality in demanding conditions."],u:"https://vimeo.com/751761195"},
+{tab:"The Choice",bg:g("#d4574f","#140706"),b:"THE CHOICE",tag:"SHORT FICTION",f:"2022",m:[["Director","Wajdi Ben Rekhaies"],["Year","2022"],["My role","Editor"]],t:["Slim, a young director unemployed for three years, sees his life turned upside down by a chance encounter.","The culmination of my academic journey, as I prepared to enter the professional world of cinema."],q:["Chapter closed","The final project of film school."],u:"https://vimeo.com/751765509"}]}}
+];
+
+$("pgrid").innerHTML=P.map((p,i)=>`<button class="vid" data-i="${i}"><div class="th" style="background:linear-gradient(135deg,${p.c},#120d0d 85%)"><i>${p.k.split(" · ")[0]}</i><s>+</s></div><div class="t"><h3>${p.n}</h3><p>${p.tl}</p><p style="color:var(--acc);margin-top:10px;font-weight:500">Open case file →</p></div></button>`).join("");
+let cur=0;
+const closeD=()=>{$("dm").hidden=true;document.body.style.overflow=""};
+$("pgrid").onclick=e=>{const b=e.target.closest("[data-i]");if(!b)return;cur=+b.dataset.i;$("dmc").innerHTML=render(P[cur]);$("dm").hidden=false;document.body.style.overflow="hidden";$("dm").scrollTop=0};
+$("dm").onclick=e=>{if(e.target==$("dm")||e.target.closest(".x"))return closeD();const t=e.target.closest("[data-t]");if(t){[...t.parentNode.children].forEach(b=>b.classList.toggle("on",b==t));$("epBox").innerHTML=ch(P[cur].ch.i[+t.dataset.t])}};
+document.addEventListener("keydown",e=>{if(e.key=="Escape")closeD()});
+const M=[["Tfalguita","Sweatshirt","Born from mental turmoil and faith, a quiet anthem of resilience inspired by Abderrahmen Kefi’s “Zaboubiya”."],
+["Who’s Next ?","Sweatshirt","A tableau closing JCC, half the story of “Access Denied”, half a reflection on life in a country that hates us as much as we hate it."],
+["JCC’s Opening","Sweatshirt","A poster for the youngest editor in the official feature competition of Carthage Film Festival 2022, quoting Mahmoud Darwish."],
+["Film Studies Graduation","T-Shirt","No caps and gowns: three years of film school drawn as an editing timeline, ending with the final step, EXPORTING."],
+["Baccalaureat","T-Shirt","A canvas of memories and determination marking the end of high school: armor against doubt."],
+["54","T-Shirt","A standalone graphic piece with no relation to politics."]];
+$("shop").innerHTML=M.map((m,i)=>`<div class="item"><div class="th" style="--h:${(i*61+10)%360}">${m[0]}</div><div class="t"><small>${m[1]}</small><h3>${m[0]}</h3><p>${m[2]}</p></div></div>`).join("");
+
+const K=[["Club Africain","Lefri9i Play · Boutique Lefri9i · Socios Clubistes · Attessia TV","https://clubafricain.com"],
+["Iris Production","Expertise France · Enda Inter-Arabe · Enda Tamweel · BSG · ATSR · Al Watania TV","http://iris-prod.com"],
+["Ministry of Culture","Tunisian Poetry House · National Book Fair · Kairouan Cultural Complex","http://www.culture.gov.tn"],
+["Brika Agency","Artiphany · Musk & Amber Gallery · Westerwelle Startup Haus","https://brikaagency.com"],
+["Ocean Studio","BYD · Doc House · Microcred · IIDebate",""],
+["Art’Coolique Studios","","http://www.artcoolique.ca"],
+["Pulse Prod","Telvza TV (TTV)",""],
+["Other","FTHB (Handball Federation) · El Ferqa · CJC · 44th class of Pharmacy Doctors · Lycée Technique Djerba","https://www.federationhandball.tn"]];
+$("clientList").innerHTML=K.map(k=>`<div class="cl"><b>${k[2]?`<a href="${k[2]}" target="_blank" rel="noopener">${k[0]}</a>`:k[0]}</b><div class="chips">${k[1]?k[1].split(" · ").map(x=>`<span>${x}</span>`).join(""):""}</div></div>`).join("");
+
+const S=[["Premiere Pro","Editing"],["Avid Media Composer","Editing"],["DaVinci Resolve","Edit & color"],["After Effects","Motion design"],["Photoshop","Graphic design"],["Illustrator","Vector & identity"],["Audition","Sound"],["Lightroom","Photo"],["OBS Studio","Live streaming"]];
+$("skList").innerHTML=S.map(s=>`<div><b>${s[0]}</b><small>${s[1]}</small></div>`).join("");
+
+$("cf").onsubmit=e=>{e.preventDefault();
+ const b=encodeURIComponent($("m").value+"\n\n— "+$("n").value+" ("+$("e").value+")");
+ location.href="mailto:ilyesbarbou@gmail.com?subject="+encodeURIComponent($("s").value||"Portfolio inquiry")+"&body="+b};
+
+(()=>{const D=24,ph=$("ph"),tc=$("tc"),pp=$("pp"),tin=$("tlin");let t=0,play=!matchMedia("(prefers-reduced-motion:reduce)").matches,last=performance.now();
+$("rl").innerHTML=[0,1,2,3,4,5,6].map(i=>`<span style="left:${i/6*100}%">00:${String(i*4).padStart(2,"0")}</span>`).join("");
+const z=n=>String(n).padStart(2,"0");
+function draw(){ph.style.left=`calc(40px + (100% - 50px) * ${t/D})`;const T=t+3600;tc.textContent=[Math.floor(T/3600),Math.floor(T/60)%60,Math.floor(T)%60,Math.floor(t*25)%25].map(z).join(":")}
+function tick(n){const d=(n-last)/1000;last=n;if(play){t=(t+d)%D}draw();requestAnimationFrame(tick)}
+pp.textContent=play?"❚❚":"▶";
+pp.onclick=()=>{play=!play;pp.textContent=play?"❚❚":"▶"};
+tin.addEventListener("pointerdown",e=>{if(e.target.closest("a,button"))return;const r=tin.getBoundingClientRect();t=Math.min(D-.01,Math.max(0,(e.clientX-r.left-40)/(r.width-50)*D))});
+requestAnimationFrame(tick)})();
+</script>
+</body>
+</html>

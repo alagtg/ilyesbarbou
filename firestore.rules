@@ -1,0 +1,157 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Pillar 4.1: Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Pillar 3: Reusable hardened primitives
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isBootstrappedAdmin() {
+      return isVerifiedUser() && request.auth.token.email == 'ilyesbarbou@gmail.com';
+    }
+
+    function isAdmin() {
+      return isBootstrappedAdmin() || (
+        isVerifiedUser() &&
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidCmsSection(section) {
+      return section is string && section.size() >= 1 && section.size() <= 32 && section in [
+        'films',
+        'filmography',
+        'caseStudies',
+        'resume',
+        'features',
+        'albums',
+        'merch',
+        'clientGroups',
+        'clientLogos',
+        'reels',
+        'pressArchives',
+        'siteSettings',
+        'biography'
+      ];
+    }
+
+    function isValidCmsEntry(data) {
+      return data.keys().hasAll([
+          'id',
+          'section',
+          'targetKey',
+          'operation',
+          'isPublished',
+          'sortOrder',
+          'data',
+          'dataFr',
+          'updatedBy',
+          'updatedAt',
+          'createdAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id',
+          'section',
+          'targetKey',
+          'operation',
+          'isPublished',
+          'sortOrder',
+          'data',
+          'dataFr',
+          'updatedBy',
+          'updatedAt',
+          'createdAt'
+        ]) &&
+        isValidId(data.id) &&
+        isValidCmsSection(data.section) &&
+        data.targetKey is string &&
+        data.targetKey.size() >= 1 &&
+        data.targetKey.size() <= 128 &&
+        data.targetKey.matches('^[a-zA-Z0-9_\\-:.]+$') &&
+        data.operation is string &&
+        data.operation.size() >= 1 &&
+        data.operation.size() <= 16 &&
+        data.operation in ['upsert', 'delete'] &&
+        data.isPublished is bool &&
+        data.sortOrder is number &&
+        data.sortOrder >= -10000 &&
+        data.sortOrder <= 100000 &&
+        data.data is map &&
+        data.data.size() <= 35 &&
+        data.dataFr is map &&
+        data.dataFr.size() <= 35 &&
+        data.updatedBy is string &&
+        data.updatedBy.size() >= 1 &&
+        data.updatedBy.size() <= 128 &&
+        data.updatedBy == request.auth.uid &&
+        data.updatedAt is timestamp &&
+        data.createdAt is timestamp;
+    }
+
+    match /cms_entries/{entryId} {
+      // Public visitors read published CMS entries via resource.data enforcement (no blanket read)
+      allow get: if isValidId(entryId) && (existing().isPublished == true || isAdmin());
+      allow list: if resource.data.isPublished == true || isAdmin();
+
+      // Pillar 4 Denial-of-Wallet evaluation order: Auth -> Static Validation -> Admin Gate
+      allow create: if isVerifiedUser() &&
+        isValidId(entryId) &&
+        isValidCmsEntry(incoming()) &&
+        incoming().id == entryId &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        isAdmin();
+
+      allow update: if isVerifiedUser() &&
+        isValidId(entryId) &&
+        isValidCmsEntry(incoming()) &&
+        incoming().id == existing().id &&
+        incoming().section == existing().section &&
+        incoming().targetKey == existing().targetKey &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'operation',
+          'isPublished',
+          'sortOrder',
+          'data',
+          'dataFr',
+          'updatedBy',
+          'updatedAt'
+        ]) &&
+        isAdmin();
+
+      allow delete: if isVerifiedUser() &&
+        isValidId(entryId) &&
+        isAdmin();
+    }
+
+    match /admins/{adminId} {
+      allow get: if isSignedIn() && isValidId(adminId) && (request.auth.uid == adminId || isBootstrappedAdmin());
+      allow list: if false;
+      allow create, update, delete: if false;
+    }
+  }
+}

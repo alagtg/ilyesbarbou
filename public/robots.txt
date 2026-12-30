@@ -1,0 +1,17 @@
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /il_lass_admin
+
+User-agent: GPTBot
+Allow: /
+Disallow: /il_lass_admin
+
+User-agent: Googlebot
+Allow: /
+Disallow: /il_lass_admin
+
+User-agent: *
+Allow: /
+Disallow: /il_lass_admin
+
+Sitemap: https://www.ilyesbarbou.com/sitemap.xml

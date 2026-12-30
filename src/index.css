@@ -1,0 +1,146 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 0px;
+    font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Montserrat', 'Poppins', system-ui, sans-serif;
+  }
+
+  .font-editorial {
+    font-family: 'Montserrat', 'Poppins', system-ui, sans-serif;
+  }
+
+  .font-mono-tc {
+    font-family: 'Poppins', system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 36s linear infinite;
+}
+
+.animate-marquee-slow {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 75s linear infinite;
+}
+
+.animate-filmstrip {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 48s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee:hover,
+.animate-marquee-slow:hover,
+.animate-filmstrip:hover,
+.animate-filmstrip:focus-within {
+  animation-play-state: paused;
+}
+
+@keyframes previewPanY {
+  0% {
+    transform: translate3d(0%, 0%, 0) scale(1.03);
+  }
+  50% {
+    transform: translate3d(-0.8%, -12%, 0) scale(1.06);
+  }
+  100% {
+    transform: translate3d(0%, 0%, 0) scale(1.03);
+  }
+}
+
+.animate-preview-pan {
+  animation: previewPanY 11s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-filmstrip-backdrop {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 22s linear infinite;
+  will-change: transform;
+}
+
+[data-paused="true"] .animate-preview-pan,
+[data-paused="true"] .animate-filmstrip-backdrop {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee,
+  .animate-marquee-slow,
+  .animate-filmstrip,
+  .animate-preview-pan,
+  .animate-filmstrip-backdrop {
+    animation: none;
+  }
+}
+
+/* Custom subtle scrollbar for timeline & modals */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (pointer: fine) {
+  html.has-custom-cursor,
+  html.has-custom-cursor *,
+  html.has-custom-cursor *::before,
+  html.has-custom-cursor *::after {
+    cursor: none !important;
+  }
+}
+
+/* Strict photo download & save protection across desktop and mobile */
+img,
+picture,
+[data-protected-photo],
+[data-photo-shield] {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+}
+
+img {
+  pointer-events: none;
+}
+
+@media print {
+  img,
+  picture,
+  [data-protected-photo],
+  [data-testid="photo-lightbox"],
+  [data-testid="photography-album-list"],
+  [data-testid="photography-gallery-grid"] {
+    display: none !important;
+    visibility: hidden !important;
+  }
+}
+

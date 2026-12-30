@@ -1,0 +1,138 @@
+{
+  "entities": {
+    "CmsEntry": {
+      "title": "CmsEntry",
+      "description": "Structured content override, addition, or suppression record for a portfolio section.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Deterministic Firestore document ID (<section>__<targetKey>)."
+        },
+        "section": {
+          "type": "string",
+          "enum": [
+            "films",
+            "filmography",
+            "caseStudies",
+            "resume",
+            "features",
+            "albums",
+            "merch",
+            "clientGroups",
+            "clientLogos",
+            "reels",
+            "pressArchives",
+            "siteSettings",
+            "biography"
+          ],
+          "maxLength": 32,
+          "description": "Target portfolio section identifier."
+        },
+        "targetKey": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-:.]+$",
+          "description": "Static item key overridden by this record, or custom ID for newly added content."
+        },
+        "operation": {
+          "type": "string",
+          "enum": ["upsert", "delete"],
+          "maxLength": 16,
+          "description": "Whether the record upserts item fields or hides a static item from public views."
+        },
+        "isPublished": {
+          "type": "boolean",
+          "description": "Controls whether public visitors receive this entry."
+        },
+        "sortOrder": {
+          "type": "number",
+          "description": "Numeric ordering priority for merged collections (-10000 to 100000)."
+        },
+        "data": {
+          "type": "object",
+          "description": "Native Firestore map containing canonical (EN) content fields for the target entity."
+        },
+        "dataFr": {
+          "type": "object",
+          "description": "Native Firestore map containing optional French localization overrides."
+        },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Firebase Auth UID of the authenticated administrator who performed the write."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest modification (enforced via request.time)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of creation (immutable after create)."
+        }
+      },
+      "required": [
+        "id",
+        "section",
+        "targetKey",
+        "operation",
+        "isPublished",
+        "sortOrder",
+        "data",
+        "dataFr",
+        "updatedBy",
+        "updatedAt",
+        "createdAt"
+      ]
+    },
+    "AdminAccount": {
+      "title": "AdminAccount",
+      "description": "Explicit administrator account document keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin"],
+          "maxLength": 16
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "role", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/cms_entries/{entryId}": {
+      "schema": {
+        "$ref": "#/entities/CmsEntry"
+      },
+      "description": "Published CMS additions, edits, and deletions across all sections of Ilyes Barbou's portfolio."
+    },
+    "/admins/{adminId}": {
+      "schema": {
+        "$ref": "#/entities/AdminAccount"
+      },
+      "description": "Verified administrator role records keyed by Firebase UID."
+    }
+  }
+}
